@@ -1,6 +1,16 @@
 /** @type {import('next').NextConfig} */
+// Static export for the GitHub Pages SIT site. Off by default so the
+// Cloudflare Pages and Vercel builds are unchanged.
+const isPagesExport = process.env.PAGES_EXPORT === '1'
+const basePath = process.env.PAGES_BASE_PATH || ''
+
 const nextConfig = {
   reactStrictMode: true,
+  ...(isPagesExport && {
+    output: 'export',
+    trailingSlash: true,
+    ...(basePath && { basePath, assetPrefix: basePath }),
+  }),
   
   // TypeScript configuration
   typescript: {
@@ -33,6 +43,7 @@ const nextConfig = {
   // Image optimization
   images: {
     domains: ['localhost'],
+    ...(isPagesExport && { unoptimized: true }),
   },
   
   // Environment variables
@@ -41,4 +52,4 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+export default nextConfig
